@@ -1,0 +1,7 @@
+{
+  "prompt": "A beautiful sunset over the ocean with gentle waves",
+  "model": "kling-v1",
+  "aspect_ratio": "16:9",
+  "duration": 5,
+  "cfg_scale": 0.5
+}
