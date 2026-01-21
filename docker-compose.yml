@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  video-generator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kling-video-generator
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      - KLING_API_KEY=${KLING_API_KEY}
+      - KLING_API_BASE_URL=${KLING_API_BASE_URL:-https://api.klingai.com}
+      - HOST=0.0.0.0
+      - PORT=8000
+    env_file:
+      - .env
+    volumes:
+      # Монтируем директорию для сохранения сгенерированных видео (опционально)
+      - ./outputs:/app/outputs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
